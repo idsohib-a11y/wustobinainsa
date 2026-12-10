@@ -68,7 +68,7 @@
     /* HERO & TABS */
     .guru-hero { background: linear-gradient(135deg, #022c22 0%, #064e3b 60%, #15803d 100%); color: white; border-radius: 24px; padding: 24px 28px; box-shadow: 0 20px 35px -10px rgba(2, 44, 34, 0.45); border-bottom: 4px solid #eab308; }
     .guru-tabs { background: #ffffff; padding: 8px; border-radius: 18px; box-shadow: var(--shadow-luxury); border: 1px solid #e2e8f0; display: flex; flex-wrap: wrap; gap: 6px; }
-    .guru-tabs .nav-link { color: #475569; font-weight: 600; font-size: 0.86rem; border-radius: 12px; padding: 10px 16px; transition: all 0.2s; }
+    .guru-tabs .nav-link { color: #475569; font-weight: 600; font-size: 0.85rem; border-radius: 12px; padding: 9px 14px; transition: all 0.2s; }
     .guru-tabs .nav-link.active { background: linear-gradient(135deg, #15803d, #166534); color: white; box-shadow: 0 6px 15px rgba(21, 128, 61, 0.35); }
 
     .jadwal-card { border: 1px solid #e2e8f0; border-left: 5px solid #15803d; border-radius: 18px; background: #ffffff; padding: 20px; }
@@ -570,7 +570,7 @@
   </div>
 
   <!-- ==================== DASHBOARD GURU ==================== -->
-  <div id="pageGuru" class="container py-4 hidden" style="max-width: 1120px;">
+  <div id="pageGuru" class="container py-4 hidden" style="max-width: 1160px;">
     <div class="guru-hero mb-4">
       <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
         <div class="d-flex align-items-center gap-3">
@@ -588,17 +588,20 @@
       </div>
     </div>
 
+    <!-- MENU TAB GURU (JURNAL MENGAJAR TERPISAH DENGAN INSTRUKSI TUGAS) -->
     <ul class="nav nav-pills guru-tabs mb-4">
       <li class="nav-item"><button class="nav-link active" onclick="bukaMenuGuru('gTabAbsenGuru', this)"><i class="bi bi-calendar-check me-1"></i> 1. Jadwal & Absen</button></li>
-      <li class="nav-item"><button class="nav-link" onclick="bukaMenuGuru('gTabJurnal', this)"><i class="bi bi-journal-text me-1"></i> 2. Jurnal & Instruksi Tugas</button></li>
-      <li class="nav-item"><button class="nav-link" onclick="bukaMenuGuru('gTabEditAbsen', this)"><i class="bi bi-pencil-square me-1"></i> 3. Edit Absen</button></li>
-      <li class="nav-item"><button class="nav-link" onclick="bukaMenuGuru('gTabInputNilai', this)"><i class="bi bi-award-fill me-1 text-warning"></i> 4. Beri Nilai Siswa</button></li>
-      <li class="nav-item"><button class="nav-link" onclick="bukaMenuGuru('gTabRekapNilai', this)"><i class="bi bi-table me-1 text-info"></i> 5. Rekap Nilai Harian</button></li>
-      <li class="nav-item"><button class="nav-link" onclick="bukaMenuGuru('gTabRekapSiswa', this)"><i class="bi bi-people me-1"></i> 6. Rekap Absen Siswa</button></li>
-      <li class="nav-item"><button class="nav-link" onclick="bukaMenuGuru('gTabRekapGuru', this)"><i class="bi bi-bar-chart-line me-1"></i> 7. Rekap Saya</button></li>
-      <li class="nav-item"><button class="nav-link" onclick="bukaMenuGuru('gTabProfil', this)"><i class="bi bi-person-gear me-1"></i> 8. Profil</button></li>
+      <li class="nav-item"><button class="nav-link" onclick="bukaMenuGuru('gTabJurnal', this)"><i class="bi bi-journal-text me-1"></i> 2. Jurnal Mengajar</button></li>
+      <li class="nav-item"><button class="nav-link" onclick="bukaMenuGuru('gTabInstruksiTugas', this)"><i class="bi bi-megaphone-fill text-warning me-1"></i> 3. Instruksi Tugas Murid</button></li>
+      <li class="nav-item"><button class="nav-link" onclick="bukaMenuGuru('gTabEditAbsen', this)"><i class="bi bi-pencil-square me-1"></i> 4. Edit Absen</button></li>
+      <li class="nav-item"><button class="nav-link" onclick="bukaMenuGuru('gTabInputNilai', this)"><i class="bi bi-award-fill me-1 text-warning"></i> 5. Beri Nilai Siswa</button></li>
+      <li class="nav-item"><button class="nav-link" onclick="bukaMenuGuru('gTabRekapNilai', this)"><i class="bi bi-table me-1 text-info"></i> 6. Rekap Nilai Harian</button></li>
+      <li class="nav-item"><button class="nav-link" onclick="bukaMenuGuru('gTabRekapSiswa', this)"><i class="bi bi-people me-1"></i> 7. Rekap Absen Siswa</button></li>
+      <li class="nav-item"><button class="nav-link" onclick="bukaMenuGuru('gTabRekapGuru', this)"><i class="bi bi-bar-chart-line me-1"></i> 8. Rekap Saya</button></li>
+      <li class="nav-item"><button class="nav-link" onclick="bukaMenuGuru('gTabProfil', this)"><i class="bi bi-person-gear me-1"></i> 9. Profil</button></li>
     </ul>
 
+    <!-- TAB 1 GURU: JADWAL & ABSEN -->
     <div id="gTabAbsenGuru" class="guru-sec">
       <div class="enterprise-card p-4 mb-4">
         <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
@@ -613,27 +616,17 @@
       </div>
     </div>
 
-    <!-- TAB 2 GURU: JURNAL & INSTRUKSI TUGAS UNTUK AKUN MURID -->
+    <!-- TAB 2 GURU: JURNAL MENGAJAR & PRESENSI MURID (KHUSUS JURNAL) -->
     <div id="gTabJurnal" class="guru-sec hidden">
       <div class="enterprise-card p-4 mb-4">
-        <h6 class="fw-bold text-success mb-3"><i class="bi bi-journal-plus me-1"></i> Formulir Jurnal Mengajar & Instruksi Tugas Murid</h6>
+        <h5 class="fw-bold text-success mb-1"><i class="bi bi-journal-text me-2"></i>Formulir Jurnal Mengajar & Kehadiran</h5>
+        <p class="text-muted small mb-3">Catat ringkasan materi pembelajaran dan presensi murid di kelas.</p>
         <div class="row g-3 mb-3">
-          <div class="col-md-6"><label class="form-label small fw-bold">Pilih Kelas Tujuan</label><select id="guruKelas" class="form-select" onchange="renderSiswaKelasGuru()"><option value="">-- Pilih Kelas --</option></select></div>
+          <div class="col-md-6"><label class="form-label small fw-bold">Pilih Kelas</label><select id="guruKelas" class="form-select" onchange="renderSiswaKelasGuru()"><option value="">-- Pilih Kelas --</option></select></div>
           <div class="col-md-6"><label class="form-label small fw-bold">Mata Pelajaran</label><select id="guruMapel" class="form-select"><option value="">-- Pilih Mata Pelajaran --</option></select></div>
         </div>
-        <div class="mb-3"><label class="form-label small fw-bold">Materi Pembelajaran Hari Ini</label><textarea id="guruMateri" class="form-control" rows="2" placeholder="Tuliskan ringkasan materi yang diajarkan..."></textarea></div>
-        
-        <div class="p-3 rounded-4 bg-warning bg-opacity-10 border border-warning">
-          <div class="d-flex align-items-center gap-2 mb-2">
-            <i class="bi bi-megaphone-fill text-warning fs-5"></i>
-            <strong class="text-dark">Instruksi Tugas untuk Murid (Langsung Muncul di Akun Murid Kelas Ini)</strong>
-          </div>
-          <div class="row g-2 mb-2">
-            <div class="col-md-8"><label class="form-label small fw-bold mb-1">Judul Tugas</label><input type="text" id="guruJudulTugas" class="form-control form-control-sm" placeholder="Cth: Latihan Soal Bab 2 / Hafalan Surat"></div>
-            <div class="col-md-4"><label class="form-label small fw-bold mb-1">Batas Waktu / Tenggat</label><input type="text" id="guruTenggatTugas" class="form-control form-control-sm" placeholder="Cth: Kamis, 17 Des 2026"></div>
-          </div>
-          <div><label class="form-label small fw-bold mb-1">Detail Instruksi Pengerjaan Tugas (Kosongkan jika tidak ada tugas)</label><textarea id="guruTugas" class="form-control" rows="3" placeholder="Tuliskan langkah-langkah pengerjaan tugas, halaman buku, atau instruksi pengumpulan..."></textarea></div>
-        </div>
+        <div class="mb-3"><label class="form-label small fw-bold">Materi Pembelajaran</label><textarea id="guruMateri" class="form-control" rows="2" placeholder="Tuliskan materi yang disampaikan..."></textarea></div>
+        <div><label class="form-label small fw-bold">Catatan Kegiatan / Evaluasi Kelas (Opsional)</label><textarea id="guruTugas" class="form-control" rows="2" placeholder="Catatan jalannya pembelajaran..."></textarea></div>
       </div>
 
       <div class="enterprise-card p-4 mb-4">
@@ -641,11 +634,50 @@
         <div class="table-responsive"><table class="table table-bordered align-middle mb-0"><thead class="text-center"><tr><th style="width:45px;">No</th><th class="text-start">Nama Murid</th><th>Status Kehadiran</th></tr></thead><tbody id="tbodyAbsenSiswaGuru"><tr><td colspan="3" class="text-center text-muted py-4">Pilih kelas di atas.</td></tr></tbody></table></div>
       </div>
 
-      <button onclick="kirimJurnalGuru()" class="btn btn-primary btn-lg w-100 fw-bold py-3 mb-4"><i class="bi bi-send-fill me-1"></i> Simpan Jurnal, Presensi & Kirim Instruksi Tugas</button>
+      <button onclick="kirimJurnalGuru()" class="btn btn-primary btn-lg w-100 fw-bold py-3"><i class="bi bi-check2-square me-1"></i> Simpan Jurnal & Kehadiran Siswa</button>
+    </div>
 
-      <!-- RIWAYAT INSTRUKSI TUGAS YANG DIKIRIM GURU -->
+    <!-- TAB 3 GURU: MENU KHUSUS INSTRUKSI TUGAS MURID (TERPISAH DARI JURNAL) -->
+    <div id="gTabInstruksiTugas" class="guru-sec hidden">
+      <div class="enterprise-card p-4 mb-4">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <i class="bi bi-megaphone-fill text-warning fs-4"></i>
+          <div>
+            <h5 class="fw-bold m-0 text-dark">Buat & Kirim Instruksi Tugas ke Akun Murid</h5>
+            <small class="text-muted">Tugas yang dikirim di sini akan langsung tampil pada papan tugas di akun login murid kelas tujuan.</small>
+          </div>
+        </div>
+
+        <div class="row g-3 mt-2">
+          <div class="col-md-4">
+            <label class="form-label small fw-bold">Kelas Tujuan</label>
+            <select id="tugasKelas" class="form-select"><option value="">-- Pilih Kelas --</option></select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-bold">Mata Pelajaran</label>
+            <select id="tugasMapel" class="form-select"><option value="">-- Pilih Mata Pelajaran --</option></select>
+          </div>
+          <div class="col-md-4">
+            <label class="form-label small fw-bold">Batas Waktu / Tenggat</label>
+            <input type="text" id="tugasTenggat" class="form-control" placeholder="Cth: Kamis, 17 Des 2026">
+          </div>
+          <div class="col-md-12">
+            <label class="form-label small fw-bold">Judul Tugas</label>
+            <input type="text" id="tugasJudul" class="form-control" placeholder="Cth: Latihan Soal Fiqih Bab Thaharah / Hafalan Surat An-Naba">
+          </div>
+          <div class="col-md-12">
+            <label class="form-label small fw-bold">Detail Instruksi Pengerjaan Tugas</label>
+            <textarea id="tugasInstruksi" class="form-control" rows="4" placeholder="Tuliskan instruksi lengkap tugas, halaman buku paket/kitab, ketentuan pengerjaan, dan cara pengumpulannya..."></textarea>
+          </div>
+        </div>
+
+        <button onclick="kirimInstruksiTugasGuru()" class="btn btn-primary btn-lg w-100 fw-bold mt-4 py-3">
+          <i class="bi bi-send-fill me-2"></i>Kirim Instruksi Tugas ke Murid
+        </button>
+      </div>
+
       <div class="enterprise-card p-4">
-        <h6 class="fw-bold text-dark mb-3"><i class="bi bi-list-task text-warning me-2"></i>Riwayat Instruksi Tugas yang Telah Dikirim ke Murid</h6>
+        <h6 class="fw-bold text-dark mb-3"><i class="bi bi-list-task text-warning me-2"></i>Daftar Instruksi Tugas yang Telah Dikirim</h6>
         <div class="table-responsive">
           <table class="table table-hover align-middle mb-0">
             <thead><tr><th>Tanggal</th><th>Kelas</th><th>Mapel</th><th>Judul & Instruksi Tugas</th><th>Tenggat</th><th style="width:70px;">Aksi</th></tr></thead>
@@ -655,6 +687,7 @@
       </div>
     </div>
 
+    <!-- TAB 4 GURU: EDIT ABSEN -->
     <div id="gTabEditAbsen" class="guru-sec enterprise-card p-4 hidden">
       <h6 class="fw-bold text-warning mb-3">Koreksi / Edit Kehadiran Murid</h6>
       <div class="mb-3"><select id="selectRiwayatJurnal" class="form-select" onchange="tampilkanDetailEditAbsen()"><option value="">-- Pilih Riwayat Kelas & Tanggal --</option></select></div>
@@ -664,6 +697,7 @@
       </div>
     </div>
 
+    <!-- TAB 5 GURU: BERI NILAI SISWA -->
     <div id="gTabInputNilai" class="guru-sec hidden">
       <div class="enterprise-card p-4 mb-4">
         <h5 class="fw-bold text-success mb-3"><i class="bi bi-award-fill me-2"></i>Input Penilaian Siswa (Langsung Tampil di Akun Murid)</h5>
@@ -681,6 +715,7 @@
       <button onclick="kirimNilaiSiswa()" class="btn btn-primary btn-lg w-100 fw-bold py-3">Simpan Data Penilaian Siswa</button>
     </div>
 
+    <!-- TAB 6 GURU: REKAP NILAI HARIAN -->
     <div id="gTabRekapNilai" class="guru-sec enterprise-card p-4 hidden">
       <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
         <h5 class="fw-bold text-success m-0">Rekapitulasi Nilai Harian Siswa</h5>
@@ -694,6 +729,7 @@
       <div class="table-responsive"><table class="table table-bordered table-sm text-center align-middle mb-0"><thead id="theadRekapNilai"></thead><tbody id="tbodyRekapNilai"></tbody></table></div>
     </div>
 
+    <!-- TAB 7 GURU: REKAP ABSEN SISWA -->
     <div id="gTabRekapSiswa" class="guru-sec enterprise-card p-4 hidden">
       <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
         <div class="d-flex flex-wrap align-items-center gap-2"><h6 class="fw-bold text-success m-0">Rekap Kehadiran Siswa</h6><select id="filterKelasRekapGuru" class="form-select form-select-sm" style="width: 145px;" onchange="renderRekapGuruSiswa()"><option value="ALL">Semua Kelas</option></select><select id="filterMapelRekapGuru" class="form-select form-select-sm" style="width: 165px;" onchange="renderRekapGuruSiswa()"><option value="ALL">Semua Mapel</option></select></div>
@@ -702,6 +738,7 @@
       <div class="table-scroll"><table class="table table-bordered table-sm text-center align-middle mb-0"><thead><tr><th>No</th><th>NISN</th><th class="text-start">Nama Siswa</th><th>Kelas</th><th class="bg-success text-white">H</th><th class="bg-warning">I</th><th class="bg-info text-white">S</th><th class="bg-danger text-white">A</th></tr></thead><tbody id="tbodyRekapGuruSiswa"></tbody></table></div>
     </div>
 
+    <!-- TAB 8 GURU: REKAP SAYA -->
     <div id="gTabRekapGuru" class="guru-sec enterprise-card p-4 hidden">
       <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
         <h6 class="fw-bold text-success m-0">Rekap Kehadiran Mengajar Saya</h6>
@@ -715,6 +752,7 @@
       </div>
     </div>
 
+    <!-- TAB 9 GURU: PROFIL -->
     <div id="gTabProfil" class="guru-sec enterprise-card p-4 hidden">
       <h6 class="fw-bold mb-3">Pengaturan Profil & Keamanan Akun Guru</h6>
       <div class="mb-3"><label class="form-label small fw-bold">Unggah Foto Profil Guru</label><input type="file" id="fileFotoGuru" class="form-control" accept="image/*"></div>
@@ -1128,133 +1166,5 @@
       const optKelas = '<option value="">-- Pilih Kelas --</option>' + appData.kelasUnik.map(k => `<option value="${k}">${k}</option>`).join('');
       const optMapel = '<option value="">-- Pilih Mata Pelajaran --</option>' + appData.mapel.map(m => `<option value="${m.nama}">${m.nama}</option>`).join('');
       document.getElementById('guruKelas').innerHTML = optKelas; document.getElementById('guruMapel').innerHTML = optMapel;
-      document.getElementById('nilaiKelas').innerHTML = optKelas; document.getElementById('nilaiMapel').innerHTML = optMapel;
-      document.getElementById('filterKelasRekapNilai').innerHTML = appData.kelasUnik.map(k => `<option value="${k}">${k}</option>`).join('');
-      document.getElementById('filterMapelRekapNilai').innerHTML = '<option value="ALL">Semua Mapel</option>' + appData.mapel.map(m => `<option value="${m.nama}">${m.nama}</option>`).join('');
-      document.getElementById('filterKelasRekapGuru').innerHTML = '<option value="ALL">Semua Kelas</option>' + appData.kelasUnik.map(k => `<option value="${k}">${k}</option>`).join('');
-      document.getElementById('filterMapelRekapGuru').innerHTML = '<option value="ALL">Semua Mapel</option>' + appData.mapel.map(m => `<option value="${m.nama}">${m.nama}</option>`).join('');
-      document.getElementById('selectRiwayatJurnal').innerHTML = '<option value="">-- Pilih Riwayat Jurnal --</option>' + appData.riwayatJurnal.map((r, i) => `<option value="${i}">${r.tanggal} (${r.jam}) - Kelas ${r.kelas} - ${r.mapel}</option>`).join('');
-      renderRiwayatTugasGuru(); renderTabelRekapNilaiHarian(); renderRekapGuruSiswa(); renderRekapGuruPribadi();
-    }
-
-    function renderRiwayatTugasGuru() {
-      const list = (appData.rawTugasKelas || []).filter(t => t.usernameGuru === currentUser.username);
-      document.getElementById('tbodyRiwayatTugasGuru').innerHTML = list.length ? list.map(t => `
-        <tr>
-          <td>${t.tanggal}</td>
-          <td><span class="badge bg-success">${t.kelas}</span></td>
-          <td class="fw-semibold">${t.mapel}</td>
-          <td><strong>${t.judulTugas}</strong><br><small class="text-muted">${t.instruksi}</small></td>
-          <td><span class="badge bg-warning text-dark">${t.tenggat}</span></td>
-          <td><button onclick="hapusInstruksiTugas('${t.idTugas}')" class="btn btn-outline-danger btn-sm"><i class="bi bi-trash"></i></button></td>
-        </tr>`).join('') : '<tr><td colspan="6" class="text-center text-muted py-3">Belum ada instruksi tugas yang dikirim.</td></tr>';
-    }
-    async function hapusInstruksiTugas(idTugas) { if (confirm("Hapus instruksi tugas ini dari portal murid?")) { const res = await callAPI('hapusTugas', { idTugas }, "Menghapus..."); alert(res.message); await refreshAllData(); } }
-
-    function renderJadwalDanAbsenGuru() {
-      const hariIni = getHariIniIndonesia(); document.getElementById('labelHariIniGuru').innerText = hariIni; document.getElementById('badgeTglGuru').innerText = `${hariIni}, ${appData.hariIniTanggal}`;
-      const semuaJadwalSaya = appData.jadwal.filter(j => j.usernameGuru === currentUser.username);
-      const jadwalHariIni = semuaJadwalSaya.filter(j => j.hari.toLowerCase() === hariIni.toLowerCase());
-      const absenHariIni = appData.rawAbsenGuru.filter(a => a.username === currentUser.username && a.tanggal === appData.hariIniTanggal);
-      const container = document.getElementById('containerJadwalHariIni');
-      container.innerHTML = !jadwalHariIni.length ? `<div class="col-12"><div class="p-4 text-center rounded-4 bg-light border"><h6 class="fw-bold mb-1">Tidak Ada Jadwal Mengajar Hari Ini (${hariIni})</h6></div></div>` : jadwalHariIni.map(jdw => {
-        const sudahAbsen = absenHariIni.find(a => a.kelas === jdw.kelas && a.mapel === jdw.mapel);
-        return sudahAbsen ? `<div class="col-md-6"><div class="jadwal-card done"><div class="d-flex justify-content-between mb-2"><span class="badge bg-success">Tercatat: ${sudahAbsen.status}</span><span class="small fw-bold">${jdw.jamMulai} - ${jdw.jamSelesai}</span></div><h5 class="fw-bold mb-1">${jdw.mapel}</h5><p class="small mb-3">Kelas: <strong>${jdw.kelas}</strong></p><button onclick="lanjutIsiJurnalDariJadwal('${jdw.kelas}', '${jdw.mapel}')" class="btn btn-outline-success btn-sm w-100 fw-bold rounded-pill">Lanjut Isi Jurnal & Instruksi Tugas</button></div></div>` :
-        `<div class="col-md-6"><div class="jadwal-card"><div class="d-flex justify-content-between mb-2"><span class="badge bg-success bg-opacity-10 text-success">${jdw.jamMulai} - ${jdw.jamSelesai}</span><span class="badge bg-warning text-dark">Belum Absen</span></div><h5 class="fw-bold mb-1">${jdw.mapel}</h5><p class="small mb-3">Kelas: <strong>${jdw.kelas}</strong></p><div class="d-flex gap-1"><button onclick="kirimAbsenJadwal('Hadir', '${jdw.kelas}', '${jdw.mapel}')" class="btn btn-success btn-sm flex-grow-1 fw-bold">Hadir</button><button onclick="kirimAbsenJadwal('Sakit', '${jdw.kelas}', '${jdw.mapel}')" class="btn btn-info btn-sm text-white">Sakit</button><button onclick="kirimAbsenJadwal('Izin', '${jdw.kelas}', '${jdw.mapel}')" class="btn btn-warning btn-sm">Izin</button><button onclick="kirimAbsenJadwal('Alfa', '${jdw.kelas}', '${jdw.mapel}')" class="btn btn-danger btn-sm">Alfa</button></div></div></div>`;
-      }).join('');
-      document.getElementById('tbodySemuaJadwalGuru').innerHTML = semuaJadwalSaya.length ? semuaJadwalSaya.map(j => `<tr><td><span class="badge bg-success">${j.hari}</span></td><td>${j.jamMulai} - ${j.jamSelesai}</td><td>${j.kelas}</td><td>${j.mapel}</td></tr>`).join('') : '<tr><td colspan="4" class="text-center text-muted py-3">Belum ada jadwal.</td></tr>';
-    }
-    async function kirimAbsenJadwal(status, kelas, mapel) { const res = await callAPI('absenGuru', { username: currentUser.username, namaGuru: currentUser.nama, status, kelas, mapel }, "Mencatat..."); alert(res.message); await refreshAllData(); }
-    function lanjutIsiJurnalDariJadwal(kelas, mapel) { bukaMenuGuru('gTabJurnal', document.querySelectorAll('#pageGuru .nav-link')[1]); document.getElementById('guruKelas').value = kelas; document.getElementById('guruMapel').value = mapel; renderSiswaKelasGuru(); }
-    function renderDaftarInputNilaiSiswa() { const kls = document.getElementById('nilaiKelas').value; const list = appData.siswa.filter(s => s.kelas === kls); document.getElementById('tbodyInputNilaiSiswa').innerHTML = list.length ? list.map((s, idx) => `<tr class="row-nilai-siswa"><td class="text-center">${idx + 1}</td><td>${s.nisn}</td><td class="fw-semibold nama-siswa-nilai">${s.nama}</td><td><input type="number" min="0" max="100" class="form-control form-control-sm text-center fw-bold input-angka-nilai"></td></tr>`).join('') : '<tr><td colspan="4" class="text-center text-muted py-4">Tidak ada siswa.</td></tr>'; }
-    function isiNilaiSerentak(angka) { document.querySelectorAll('.input-angka-nilai').forEach(inp => inp.value = angka); }
-    async function kirimNilaiSiswa() {
-      const kelas = document.getElementById('nilaiKelas').value, mapel = document.getElementById('nilaiMapel').value, jenis = document.getElementById('nilaiJenis').value, judul = document.getElementById('nilaiJudul').value || jenis;
-      if (!kelas || !mapel) return alert("Pilih Kelas dan Mapel!");
-      const daftarNilai = []; document.querySelectorAll('.row-nilai-siswa').forEach(r => { const val = r.querySelector('.input-angka-nilai').value; if (val !== "") daftarNilai.push({ namaSiswa: r.querySelector('.nama-siswa-nilai').innerText, nilai: Number(val) }); });
-      if (!daftarNilai.length) return alert("Isi minimal satu nilai!");
-      const res = await callAPI('simpanNilai', { usernameGuru: currentUser.username, namaGuru: currentUser.nama, kelas, mapel, jenis, judul, daftarNilai }, "Menyimpan...");
-      alert(res.message); if (res.status === 'success') { document.getElementById('nilaiJudul').value = ''; await refreshAllData(); }
-    }
-    function getMatriksNilaiHarian() {
-      const fKelas = document.getElementById('filterKelasRekapNilai').value, fMapel = document.getElementById('filterMapelRekapNilai').value, fJenis = document.getElementById('filterJenisRekapNilai').value;
-      const logs = (appData.rawNilaiSiswa || []).filter(n => n.usernameGuru === currentUser.username && (!fKelas || n.kelas === fKelas) && (fMapel === 'ALL' || n.mapel === fMapel) && (fJenis === 'ALL' || n.jenis === fJenis));
-      const kolomMap = new Map(); logs.forEach(l => { const key = `${l.tanggal}|${l.jenis}|${l.judul}`; if (!kolomMap.has(key)) kolomMap.set(key, { key, tanggal: l.tanggal, jenis: l.jenis, judul: l.judul }); });
-      return { fKelas, fMapel, fJenis, daftarKolom: Array.from(kolomMap.values()), listSiswa: appData.siswa.filter(s => s.kelas === fKelas), logs };
-    }
-    function renderTabelRekapNilaiHarian() {
-      const { daftarKolom, listSiswa, logs } = getMatriksNilaiHarian(); const thead = document.getElementById('theadRekapNilai'), tbody = document.getElementById('tbodyRekapNilai');
-      if (!listSiswa.length) { thead.innerHTML = ''; tbody.innerHTML = '<tr><td class="text-center text-muted py-4">Belum ada data siswa.</td></tr>'; return; }
-      let headHtml = '<tr><th style="width:45px;">No</th><th>NISN</th><th class="text-start">Nama Siswa</th>';
-      daftarKolom.forEach(k => headHtml += `<th><span class="d-block text-success">${k.tanggal}</span><small class="text-muted">${k.judul}</small></th>`);
-      thead.innerHTML = headHtml + '<th class="bg-success text-white">Rata-Rata</th></tr>';
-      tbody.innerHTML = listSiswa.map((s, idx) => {
-        let total = 0, count = 0; let rowHtml = `<tr><td>${idx + 1}</td><td>${s.nisn}</td><td class="text-start fw-semibold">${s.nama}</td>`;
-        daftarKolom.forEach(k => { const item = logs.find(l => l.namaSiswa === s.nama && `${l.tanggal}|${l.jenis}|${l.judul}` === k.key); if (item) { total += item.nilai; count++; rowHtml += `<td class="${item.nilai < 75 ? 'text-danger fw-bold' : ''}">${item.nilai}</td>`; } else rowHtml += '<td class="text-muted">-</td>'; });
-        return rowHtml + `<td class="fw-bold bg-light text-success">${count > 0 ? (total / count).toFixed(1) : '-'}</td></tr>`;
-      }).join('');
-    }
-    function unduhRekapNilai(format) {
-      const { fKelas, fMapel, daftarKolom, listSiswa, logs } = getMatriksNilaiHarian(); if (!daftarKolom.length) return alert("Belum ada data nilai!");
-      const headers = ['No', 'NISN', 'Nama Siswa', ...daftarKolom.map(k => `${k.tanggal} (${k.judul})`), 'Rata-Rata'];
-      const rows = listSiswa.map((s, idx) => { let total = 0, count = 0; const r = [idx + 1, s.nisn, s.nama]; daftarKolom.forEach(k => { const item = logs.find(l => l.namaSiswa === s.nama && `${l.tanggal}|${l.jenis}|${l.judul}` === k.key); if (item) { total += item.nilai; count++; r.push(item.nilai); } else r.push('-'); }); r.push(count > 0 ? (total / count).toFixed(1) : '-'); return r; });
-      const judulLaporan = `Rekap Nilai ${fKelas} - ${fMapel}`;
-      if (format === 'excel') { const ws = XLSX.utils.aoa_to_sheet([[getNamaSekolahAktif()], [judulLaporan], [], headers, ...rows]); const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Rekap_Nilai"); XLSX.writeFile(wb, `${judulLaporan}.xlsx`); }
-      else { const { jsPDF } = window.jspdf; const doc = new jsPDF('l', 'mm', 'a4'); doc.text(`${getNamaSekolahAktif()} — ${judulLaporan}`, 14, 16); doc.autoTable({ startY: 22, head: [headers], body: rows, theme: 'grid', styles: { fontSize: 8 } }); doc.save(`${judulLaporan}.pdf`); }
-    }
-    function renderRekapGuruSiswa() {
-      const filterKls = document.getElementById('filterKelasRekapGuru').value, filterMpl = document.getElementById('filterMapelRekapGuru').value;
-      const presensiSaya = appData.rawPresensiSiswa.filter(p => p.usernameGuru === currentUser.username && (filterKls === 'ALL' || p.kelas === filterKls) && (filterMpl === 'ALL' || p.mapel === filterMpl));
-      const listSiswa = filterKls === 'ALL' ? appData.siswa : appData.siswa.filter(s => s.kelas === filterKls);
-      document.getElementById('tbodyRekapGuruSiswa').innerHTML = listSiswa.map((s, idx) => { const logs = presensiSaya.filter(p => p.namaSiswa === s.nama && p.kelas === s.kelas); return `<tr><td>${idx + 1}</td><td>${s.nisn}</td><td class="text-start fw-semibold">${s.nama}</td><td>${s.kelas}</td><td class="fw-bold text-success">${logs.filter(p => p.status === 'Hadir').length}</td><td class="fw-bold text-warning">${logs.filter(p => p.status === 'Izin').length}</td><td class="fw-bold text-info">${logs.filter(p => p.status === 'Sakit').length}</td><td class="fw-bold text-danger">${logs.filter(p => p.status === 'Alfa').length}</td></tr>`; }).join('');
-    }
-    function renderRekapGuruPribadi() { const logs = appData.rawAbsenGuru.filter(a => a.username === currentUser.username); document.getElementById('sumGuruHadir').innerText = logs.filter(a => a.status === 'Hadir' || a.status === 'Hadir Mengajar').length; document.getElementById('sumGuruIzin').innerText = logs.filter(a => a.status === 'Izin').length; document.getElementById('sumGuruSakit').innerText = logs.filter(a => a.status === 'Sakit').length; document.getElementById('sumGuruAlfa').innerText = logs.filter(a => a.status === 'Alfa').length; }
-    function renderSiswaKelasGuru() { const kls = document.getElementById('guruKelas').value; const list = appData.siswa.filter(s => s.kelas === kls); document.getElementById('tbodyAbsenSiswaGuru').innerHTML = list.length ? list.map((s, idx) => `<tr class="row-murid"><td class="text-center">${idx + 1}</td><td class="fw-semibold nama-murid">${s.nama}</td><td class="text-center"><div class="btn-group btn-group-sm"><input type="radio" class="btn-check" name="st-${idx}" id="h-${idx}" value="Hadir" checked><label class="btn btn-outline-success" for="h-${idx}">Hadir</label><input type="radio" class="btn-check" name="st-${idx}" id="s-${idx}" value="Sakit"><label class="btn btn-outline-info" for="s-${idx}">Sakit</label><input type="radio" class="btn-check" name="st-${idx}" id="i-${idx}" value="Izin"><label class="btn btn-outline-warning" for="i-${idx}">Izin</label><input type="radio" class="btn-check" name="st-${idx}" id="a-${idx}" value="Alfa"><label class="btn btn-outline-danger" for="a-${idx}">Alfa</label></div></td></tr>`).join('') : '<tr><td colspan="3" class="text-center text-muted py-4">Tidak ada murid.</td></tr>'; }
-    async function kirimJurnalGuru() {
-      const kelas = document.getElementById('guruKelas').value, mapel = document.getElementById('guruMapel').value, materi = document.getElementById('guruMateri').value;
-      const judulTugas = document.getElementById('guruJudulTugas').value, tenggat = document.getElementById('guruTenggatTugas').value, tugas = document.getElementById('guruTugas').value;
-      if (!kelas || !mapel || !materi) return alert("Lengkapi Kelas, Mapel, dan Materi!");
-      const presensi = []; document.querySelectorAll('.row-murid').forEach(r => presensi.push({ namaSiswa: r.querySelector('.nama-murid').innerText, status: r.querySelector('input[type="radio"]:checked').value }));
-      const res = await callAPI('simpanJurnal', { usernameGuru: currentUser.username, namaGuru: currentUser.nama, kelas, mapel, materi, judulTugas, tenggat, tugas, presensi }, "Menyimpan...");
-      alert(res.message); document.getElementById('guruMateri').value = ''; document.getElementById('guruJudulTugas').value = ''; document.getElementById('guruTenggatTugas').value = ''; document.getElementById('guruTugas').value = ''; await refreshAllData();
-    }
-    function tampilkanDetailEditAbsen() { const idx = document.getElementById('selectRiwayatJurnal').value; const area = document.getElementById('areaEditPresensiDetail'); if (idx === "") return area.classList.add('hidden'); area.classList.remove('hidden'); document.getElementById('tbodyEditPresensi').innerHTML = appData.riwayatJurnal[idx].siswa.map(s => `<tr class="row-edit-absen" data-id="${s.idPresensi}"><td class="fw-semibold">${s.namaSiswa}</td><td><select class="form-select form-select-sm status-baru"><option value="Hadir" ${s.status === 'Hadir' ? 'selected' : ''}>Hadir</option><option value="Sakit" ${s.status === 'Sakit' ? 'selected' : ''}>Sakit</option><option value="Izin" ${s.status === 'Izin' ? 'selected' : ''}>Izin</option><option value="Alfa" ${s.status === 'Alfa' ? 'selected' : ''}>Alfa</option></select></td></tr>`).join(''); }
-    async function simpanPerubahanAbsen() { const updates = []; document.querySelectorAll('.row-edit-absen').forEach(r => updates.push({ idPresensi: r.getAttribute('data-id'), status: r.querySelector('.status-baru').value })); const res = await callAPI('updateAbsen', { updates }, "Memperbarui..."); alert(res.message); await refreshAllData(); }
-    function simpanProfilGuru() { const passBaru = document.getElementById('guruPassBaru').value; showLoader("Mengompres Foto..."); compressImageToBase64(document.getElementById('fileFotoGuru').files[0], 150, async function(fotoB64) { const res = await callAPI('updateProfil', { username: currentUser.username, passwordBaru: passBaru, fotoBase64: fotoB64 }, "Menyimpan..."); alert(res.message); document.getElementById('guruPassBaru').value = ''; await refreshAllData(); }); }
-    function unduhMatriksSiswa(format, role) {
-      let fKelas = role === 'admin' ? document.getElementById('filterKelasRekapAdmin').value : document.getElementById('filterKelasRekapGuru').value, fGuru = role === 'admin' ? document.getElementById('filterGuruRekapAdmin').value : currentUser.username, fMapel = role === 'admin' ? document.getElementById('filterMapelRekapAdmin').value : document.getElementById('filterMapelRekapGuru').value;
-      const logsFiltered = appData.rawPresensiSiswa.filter(p => (fKelas === 'ALL' || p.kelas === fKelas) && (fGuru === 'ALL' || p.usernameGuru === fGuru) && (fMapel === 'ALL' || p.mapel === fMapel));
-      if (!logsFiltered.length) return alert("Belum ada data presensi!");
-      const sesiMap = new Map(); logsFiltered.forEach(l => { if (!sesiMap.has(l.idJurnal)) sesiMap.set(l.idJurnal, { id: l.idJurnal, tanggal: l.tanggal, jam: l.jam }); });
-      const daftarSesi = Array.from(sesiMap.values()), periodeStr = `${daftarSesi[0].tanggal} s/d ${daftarSesi[daftarSesi.length - 1].tanggal}`, judulLaporan = `Presensi ${fKelas} - ${fMapel}`;
-      const listSiswa = fKelas === 'ALL' ? appData.siswa : appData.siswa.filter(s => s.kelas === fKelas);
-      const headerCols = ['NISN', 'Nama', ...daftarSesi.map(s => `${s.tanggal}\n${s.jam}`), 'H', 'I', 'S', 'A'];
-      const bodyRows = listSiswa.map(siswa => { let h = 0, i = 0, s = 0, a = 0; const row = [siswa.nisn, siswa.nama]; daftarSesi.forEach(sesi => { const log = logsFiltered.find(l => l.idJurnal === sesi.id && l.namaSiswa === siswa.nama); const kode = log ? kodeHuruf(log.status) : ''; if (kode === 'H') h++; else if (kode === 'I') i++; else if (kode === 'S') s++; else if (kode === 'A') a++; row.push(kode); }); return [...row, h, i, s, a]; });
-      if (format === 'excel') { const ws = XLSX.utils.aoa_to_sheet([[getNamaSekolahAktif()], [judulLaporan], [], headerCols, ...bodyRows]); const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Presensi"); XLSX.writeFile(wb, `${judulLaporan}.xlsx`); }
-      else cetakPDFMatriks(judulLaporan, periodeStr, headerCols, bodyRows, currentUser.nama, currentUser.nip);
-    }
-    function unduhMatriksGuru(format, role) {
-      let targetGuru = role === 'admin' ? (document.getElementById('filterGuruAdminGuru').value === 'ALL' ? appData.guru : appData.guru.filter(g => g.username === document.getElementById('filterGuruAdminGuru').value)) : appData.guru.filter(g => g.username === currentUser.username);
-      const logsFiltered = appData.rawAbsenGuru.filter(a => targetGuru.some(g => g.username === a.username));
-      if (!logsFiltered.length) return alert("Belum ada data presensi guru!");
-      const tglSet = Array.from(new Set(logsFiltered.map(l => l.tanggal))), periodeStr = `${tglSet[0]} s/d ${tglSet[tglSet.length - 1]}`, judulLaporan = `Presensi Guru - ${getNamaSekolahAktif()}`;
-      const headerCols = ['NIP', 'Nama Guru', ...tglSet, 'H', 'I', 'S', 'A'];
-      const bodyRows = targetGuru.map(g => { let h = 0, i = 0, s = 0, a = 0; const row = [g.nip, g.nama]; tglSet.forEach(tgl => { const log = logsFiltered.find(l => l.username === g.username && l.tanggal === tgl); const kode = log ? kodeHuruf(log.status) : ''; if (kode === 'H') h++; else if (kode === 'I') i++; else if (kode === 'S') s++; else if (kode === 'A') a++; row.push(kode); }); return [...row, h, i, s, a]; });
-      if (format === 'excel') { const ws = XLSX.utils.aoa_to_sheet([[getNamaSekolahAktif()], [judulLaporan], [], headerCols, ...bodyRows]); const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Presensi_Guru"); XLSX.writeFile(wb, `Presensi_Guru.xlsx`); }
-      else cetakPDFMatriks(judulLaporan, periodeStr, headerCols, bodyRows, currentUser.nama, currentUser.nip);
-    }
-    function cetakPDFMatriks(judul, periode, headers, rows, namaGuruTTD, nipGuruTTD) {
-      const { jsPDF } = window.jspdf; const doc = new jsPDF('l', 'mm', 'a4');
-      doc.setFontSize(10); doc.text(`${getNamaSekolahAktif()} | Periode: ${periode}`, 14, 14);
-      doc.setFontSize(13); doc.setFont("helvetica", "bold"); doc.text(judul, 14, 20);
-      doc.autoTable({ startY: 25, head: [headers], body: rows, theme: 'grid', styles: { fontSize: 7.5, halign: 'center' }, columnStyles: { 0: { halign: 'left' }, 1: { halign: 'left' } } });
-      let finalY = doc.lastAutoTable.finalY + 12; if (finalY > 170) { doc.addPage(); finalY = 20; }
-      doc.setFontSize(9.5); doc.setFont("helvetica", "normal"); doc.text("Kepala Sekolah", 35, finalY); doc.setFont("helvetica", "bold"); doc.text(appData.pengaturan.namaKepsek || "Kepala Sekolah", 35, finalY + 20);
-      doc.setFont("helvetica", "normal"); doc.text("Petugas / Guru", 210, finalY); doc.setFont("helvetica", "bold"); doc.text(namaGuruTTD, 210, finalY + 20);
-      doc.save(`${judul}.pdf`);
-    }
-    function exportMasterExcel(jenis) { const data = jenis === 'guru' ? appData.guru.map((g, i) => ({ No: i + 1, Nama: g.nama, NIP: g.nip, Username: g.username })) : appData.siswa.map((s, i) => ({ No: i + 1, NISN: s.nisn, Nama: s.nama, Kelas: s.kelas, Password: s.password })); const ws = XLSX.utils.json_to_sheet(data); const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, jenis.toUpperCase()); XLSX.writeFile(wb, `Data_${jenis}.xlsx`); }
-    function exportMasterPDF(jenis) { const { jsPDF } = window.jspdf; const doc = new jsPDF(); doc.text(`Data ${jenis.toUpperCase()} - ${getNamaSekolahAktif()}`, 14, 15); doc.autoTable({ startY: 22, head: jenis === 'guru' ? [['No', 'Nama', 'NIP', 'Username']] : [['No', 'NISN', 'Nama', 'Kelas']], body: jenis === 'guru' ? appData.guru.map((g, i) => [i + 1, g.nama, g.nip, g.username]) : appData.siswa.map((s, i) => [i + 1, s.nisn, s.nama, s.kelas]) }); doc.save(`Data_${jenis}.pdf`); }
-  </script>
-</body>
-</html>
+      document.getElementById('tugasKelas').innerHTML = optKelas; document.getElementById('tugasMapel').innerHTML = optMapel;
+      document.getElementById('nilaiKelas').innerHTML = optKelas; document.getElementById('nilaiMap
