@@ -9,6 +9,8 @@
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#15803d">
   <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Wustho Bina Insani">
   <link rel="apple-touch-icon" href="logo-wustho.png">
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -75,7 +77,13 @@
     .brand-tagline { color: #15803d; font-weight: 700; letter-spacing: 0.01em; }
     .btn-login-wustho { background: linear-gradient(135deg, #15803d 0%, #166534 100%); border: none; border-radius: 14px; color: #ffffff; font-weight: 700; padding: 12px 20px; box-shadow: 0 10px 20px -5px rgba(21, 128, 61, 0.45); }
     .btn-login-wustho:hover { background: linear-gradient(135deg, #166534 0%, #14532d 100%); color: #fef08a; }
-    .btn-install-app { background: #fefce8; border: 1.5px solid #eab308; color: #854d0e; border-radius: 14px; font-weight: 700; font-size: 0.88rem; padding: 10px 16px; }
+    .btn-install-app {
+      background: linear-gradient(135deg, #fefce8 0%, #fef08a 100%);
+      border: 1.5px solid #eab308; color: #713f12; border-radius: 14px;
+      font-weight: 800; font-size: 0.88rem; padding: 11px 16px;
+      transition: all 0.2s ease; box-shadow: 0 6px 14px rgba(234, 179, 8, 0.25);
+    }
+    .btn-install-app:hover { background: #fde047; color: #422006; transform: translateY(-1px); }
 
     /* SIDEBAR & LAYOUT */
     .sidebar { min-height: 100vh; width: 275px; background: linear-gradient(180deg, #064e3b 0%, #022c22 100%); color: #f8fafc; flex-shrink: 0; border-right: 1px solid rgba(255,255,255,0.08); }
@@ -133,6 +141,42 @@
     </div>
   </div>
 
+  <!-- MODAL PANDUAN UNDUH & PASANG APLIKASI (JIKA BROWSER MEMBUTUHKAN LANGKAH MANUAL) -->
+  <div class="modal fade" id="modalInstallApp" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-header bg-success text-white rounded-top-4">
+          <h6 class="modal-title fw-bold"><i class="bi bi-cloud-arrow-down-fill me-2"></i>Unduh & Pasang Aplikasi Wustho Bina Insani</h6>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <p class="small text-muted mb-3">Pasang aplikasi ini ke layar utama HP atau Laptop Anda agar bisa dibuka langsung seperti aplikasi Android/iOS tanpa membuka browser:</p>
+          
+          <div class="p-3 rounded-3 bg-light border mb-3">
+            <h6 class="fw-bold text-success mb-1"><i class="bi bi-android2 me-1"></i> Pengguna Android / Chrome / Laptop:</h6>
+            <ol class="small mb-0 ps-3">
+              <li>Klik ikon <strong>Titik Tiga (⋮)</strong> di pojok kanan atas browser Chrome/Edge.</li>
+              <li>Pilih menu <strong>"Instal aplikasi"</strong> atau <strong>"Tambahkan ke Layar utama"</strong>.</li>
+              <li>Klik <strong>Instal / Tambah</strong>. Ikon <em>Wustho Bina Insani</em> otomatis terpasang di HP/Laptop Anda.</li>
+            </ol>
+          </div>
+
+          <div class="p-3 rounded-3 bg-light border">
+            <h6 class="fw-bold text-dark mb-1"><i class="bi bi-apple me-1"></i> Pengguna iPhone / iPad (Safari):</h6>
+            <ol class="small mb-0 ps-3">
+              <li>Klik ikon <strong>Bagikan / Share (<i class="bi bi-box-arrow-up"></i>)</strong> di bagian bawah layar Safari.</li>
+              <li>Geser ke bawah dan pilih <strong>"Add to Home Screen" (Tambah ke Layar Utama)</strong>.</li>
+              <li>Klik <strong>Add (Tambah)</strong> di pojok kanan atas.</li>
+            </ol>
+          </div>
+        </div>
+        <div class="modal-footer border-0 pt-0">
+          <button type="button" class="btn btn-success rounded-pill px-4 fw-bold" data-bs-dismiss="modal">Mengerti</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- KARTU PRODUK AFFILIATE MENGAMBANG (GAMBAR + HARGA + LINK TIKTOK/SHOPEE) -->
   <div id="smartAdBanner" class="product-ad-card hidden no-print">
     <div class="d-flex align-items-center gap-3 overflow-hidden">
@@ -176,7 +220,10 @@
         <button type="submit" class="btn btn-login-wustho w-100 py-3">Masuk ke Portal <i class="bi bi-arrow-right ms-1"></i></button>
       </form>
 
-      <button id="btnInstallApp" onclick="installPWA()" class="btn btn-install-app w-100 mt-3 hidden"><i class="bi bi-phone-fill me-1"></i> Pasang Aplikasi ke HP / Laptop</button>
+      <!-- TOMBOL UNDUH & PASANG APLIKASI (SELALU TAMPIL) -->
+      <button id="btnInstallApp" onclick="installPWA()" class="btn btn-install-app w-100 mt-3">
+        <i class="bi bi-cloud-arrow-down-fill me-1"></i> Unduh & Pasang Aplikasi (HP / Laptop)
+      </button>
     </div>
   </div>
 
@@ -189,7 +236,10 @@
           <h4 id="devHeaderNama" class="m-0 fw-bold text-white">Panel Kontrol Wustho Bina Insani</h4>
           <small class="text-white-50">Portal Akademik & Keuangan Sekolah — Monitoring Produk Iklan & Fee Developer</small>
         </div>
-        <button onclick="logout()" class="btn btn-outline-light btn-sm rounded-pill px-4">Keluar Console</button>
+        <div class="d-flex gap-2">
+          <button onclick="installPWA()" class="btn btn-warning btn-sm rounded-pill px-3 fw-bold"><i class="bi bi-download me-1"></i> Unduh App</button>
+          <button onclick="logout()" class="btn btn-outline-light btn-sm rounded-pill px-4">Keluar Console</button>
+        </div>
       </div>
     </div>
 
@@ -355,7 +405,8 @@
         <li class="nav-item"><a class="nav-link" onclick="bukaMenuAdmin('secSetting', this)"><i class="bi bi-sliders me-2"></i> Identitas & Akun Admin</a></li>
       </ul>
 
-      <button onclick="logout()" class="btn btn-outline-light btn-sm w-100 mt-4 rounded-3 opacity-75"><i class="bi bi-box-arrow-left me-1"></i> Keluar Portal</button>
+      <button onclick="installPWA()" class="btn btn-warning btn-sm w-100 mt-4 rounded-3 fw-bold text-dark"><i class="bi bi-cloud-arrow-down-fill me-1"></i> Unduh & Pasang Aplikasi</button>
+      <button onclick="logout()" class="btn btn-outline-light btn-sm w-100 mt-2 rounded-3 opacity-75"><i class="bi bi-box-arrow-left me-1"></i> Keluar Portal</button>
     </div>
 
     <div class="flex-grow-1 p-3 p-md-4">
@@ -580,8 +631,9 @@
             <small id="siswaHeaderInfo" class="text-white-50">NISN: - | Kelas: -</small>
           </div>
         </div>
-        <div class="d-flex align-items-center gap-2">
+        <div class="d-flex flex-wrap align-items-center gap-2">
           <span id="badgeTglSiswa" class="badge bg-light text-dark px-3 py-2 rounded-pill"></span>
+          <button onclick="installPWA()" class="btn btn-warning btn-sm rounded-pill px-3 fw-bold"><i class="bi bi-download me-1"></i> Unduh App</button>
           <button onclick="logout()" class="btn btn-outline-light btn-sm rounded-pill px-3">Keluar</button>
         </div>
       </div>
@@ -660,8 +712,9 @@
             <small id="bndHeaderNip" class="text-white-50">Kasir / Bendahara Lembaga</small>
           </div>
         </div>
-        <div class="d-flex align-items-center gap-2">
+        <div class="d-flex flex-wrap align-items-center gap-2">
           <span id="badgeTglBendahara" class="badge bg-light text-dark px-3 py-2 rounded-pill"></span>
+          <button onclick="installPWA()" class="btn btn-warning btn-sm rounded-pill px-3 fw-bold"><i class="bi bi-download me-1"></i> Unduh App</button>
           <button onclick="logout()" class="btn btn-outline-light btn-sm rounded-pill px-3">Keluar</button>
         </div>
       </div>
@@ -785,8 +838,9 @@
             <small id="guruHeaderNip" class="text-white-50">NIP: -</small>
           </div>
         </div>
-        <div class="d-flex align-items-center gap-3">
+        <div class="d-flex flex-wrap align-items-center gap-2">
           <img id="guruAvatarImg" src="logo-wustho.png" onerror="this.onerror=null; this.src='https://cdn-icons-png.flaticon.com/512/3135/3135755.png';" class="avatar-guru bg-white p-1">
+          <button onclick="installPWA()" class="btn btn-warning btn-sm rounded-pill px-3 fw-bold"><i class="bi bi-download me-1"></i> Unduh App</button>
           <button onclick="logout()" class="btn btn-outline-light btn-sm rounded-pill px-3">Keluar</button>
         </div>
       </div>
@@ -962,9 +1016,24 @@
     const DEFAULT_LOGO_SEKOLAH = "https://cdn-icons-png.flaticon.com/512/3135/3135755.png";
     const DEFAULT_PRODUK_IMG = "https://cdn-icons-png.flaticon.com/512/3081/3081559.png";
 
-    let deferredPrompt;
-    window.addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferredPrompt = e; document.getElementById('btnInstallApp').classList.remove('hidden'); });
-    async function installPWA() { if (!deferredPrompt) return; deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; }
+    // ================= FITUR UNDUH & PASANG APLIKASI (PWA INSTALLER) =================
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    async function installPWA() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        const { outcome } = await deferredPrompt.userChoice;
+        if (outcome === 'accepted') deferredPrompt = null;
+      } else {
+        // Jika browser (seperti Safari iOS atau Chrome saat belum memicu prompt otomatis)
+        // tampilkan panduan pemasangan satu-klik agar pengguna tetap bisa memasangnya
+        new bootstrap.Modal(document.getElementById('modalInstallApp')).show();
+      }
+    }
 
     let currentUser = null;
     let appData = {};
@@ -1625,6 +1694,13 @@
     }
     function exportMasterExcel(tipe) { const wb = XLSX.utils.book_new(); const data = tipe === 'guru' ? appData.guru.map(g => ({ Nama: g.nama, NIP: g.nip, Username: g.username })) : appData.siswa.map(s => ({ NISN: s.nisn, Nama: s.nama, Kelas: s.kelas })); XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(data), "Data"); XLSX.writeFile(wb, `Data_${tipe}_${getNamaSekolahAktif()}.xlsx`); }
     function exportMasterPDF(tipe) { const { jsPDF } = window.jspdf; const doc = new jsPDF(); const head = tipe === 'guru' ? [['Nama', 'NIP', 'Username']] : [['NISN', 'Nama', 'Kelas']]; const body = tipe === 'guru' ? appData.guru.map(g => [g.nama, g.nip, g.username]) : appData.siswa.map(s => [s.nisn, s.nama, s.kelas]); doc.text(`${getNamaSekolahAktif()} - Data ${tipe.toUpperCase()}`, 14, 15); doc.autoTable({ startY: 22, head, body }); doc.save(`Data_${tipe}.pdf`); }
+
+    // ================= REGISTRASI SERVICE WORKER PWA =================
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
