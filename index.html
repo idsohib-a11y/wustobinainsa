@@ -67,15 +67,12 @@
       border-radius: 8px;
     }
 
-    /* LOGIN & REGISTER SCREEN */
+    /* LOGIN SCREEN */
     .login-wrapper { min-height: 100vh; background: radial-gradient(circle at 15% 20%, #064e3b 0%, #022c22 60%, #011812 100%); display: flex; align-items: center; justify-content: center; padding: 24px 16px; margin-bottom: -105px; }
-    .login-box { background: rgba(255, 255, 255, 0.98); border-radius: 28px; padding: 36px 32px; width: 100%; max-width: 470px; box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.6); border-top: 5px solid #eab308; }
-    .logo-wustho-login { width: 88px; height: 88px; object-fit: contain; filter: drop-shadow(0 8px 16px rgba(6, 78, 59, 0.25)); }
+    .login-box { background: rgba(255, 255, 255, 0.98); border-radius: 28px; padding: 40px 34px; width: 100%; max-width: 440px; box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.6); border-top: 5px solid #eab308; }
+    .logo-wustho-login { width: 92px; height: 92px; object-fit: contain; filter: drop-shadow(0 8px 16px rgba(6, 78, 59, 0.25)); }
     .brand-title { letter-spacing: 0.02em; color: #022c22; }
     .brand-tagline { color: #15803d; font-weight: 700; letter-spacing: 0.01em; }
-    .auth-switcher { background: #f1f5f9; padding: 5px; border-radius: 14px; display: flex; gap: 6px; margin-bottom: 22px; }
-    .auth-switcher button { flex: 1; border: none; border-radius: 10px; padding: 9px 10px; font-weight: 700; font-size: 0.85rem; background: transparent; color: #475569; transition: all 0.2s; }
-    .auth-switcher button.active { background: #15803d; color: #ffffff; box-shadow: 0 4px 10px rgba(21, 128, 61, 0.3); }
     .btn-login-wustho { background: linear-gradient(135deg, #15803d 0%, #166534 100%); border: none; border-radius: 14px; color: #ffffff; font-weight: 700; padding: 12px 20px; box-shadow: 0 10px 20px -5px rgba(21, 128, 61, 0.45); }
     .btn-login-wustho:hover { background: linear-gradient(135deg, #166534 0%, #14532d 100%); color: #fef08a; }
     .btn-install-app { background: #fefce8; border: 1.5px solid #eab308; color: #854d0e; border-radius: 14px; font-weight: 700; font-size: 0.88rem; padding: 10px 16px; }
@@ -157,23 +154,16 @@
     </div>
   </div>
 
-  <!-- ==================== HALAMAN LOGIN & PENDAFTARAN ADMIN SEKOLAH ==================== -->
+  <!-- ==================== HALAMAN LOGIN EKSKLUSIF WUSTHO BINA INSANI ==================== -->
   <div id="pageLogin" class="login-wrapper">
     <div class="login-box">
-      <div class="text-center mb-3">
+      <div class="text-center mb-4">
         <img src="logo-wustho.png" alt="Logo Wustho Bina Insani" class="logo-wustho-login mb-2"
              onerror="this.onerror=null; this.src='https://cdn-icons-png.flaticon.com/512/3135/3135755.png';">
         <h4 class="fw-extrabold brand-title mt-1 mb-1">Wustho Bina Insani</h4>
         <p class="brand-tagline small mb-0">Portal Akademik & Keuangan Sekolah</p>
       </div>
 
-      <!-- SWITCHER TAB LOGIN VS DAFTAR SEKOLAH BARU -->
-      <div class="auth-switcher">
-        <button id="btnTabLogin" class="active" onclick="switchAuthTab('login')"><i class="bi bi-box-arrow-in-right me-1"></i> Masuk Portal</button>
-        <button id="btnTabRegister" onclick="switchAuthTab('register')"><i class="bi bi-building-add me-1"></i> Daftar Sekolah Baru</button>
-      </div>
-
-      <!-- FORM LOGIN -->
       <form id="formLoginPanel" onsubmit="event.preventDefault(); login();">
         <div class="mb-3">
           <label class="form-label small fw-bold text-secondary">EMAIL ADMIN / USERNAME / NISN MURID</label>
@@ -184,42 +174,6 @@
           <input type="password" id="loginPass" class="form-control" placeholder="••••••••" required>
         </div>
         <button type="submit" class="btn btn-login-wustho w-100 py-3">Masuk ke Portal <i class="bi bi-arrow-right ms-1"></i></button>
-      </form>
-
-      <!-- FORM REGISTRASI MANDIRI ADMIN SEKOLAH -->
-      <form id="formRegisterPanel" class="hidden" onsubmit="event.preventDefault(); registerSekolahBaru();">
-        <div class="alert alert-success py-2 px-3 small mb-3 rounded-3">
-          <i class="bi bi-info-circle-fill me-1"></i> Buat akun <strong>Admin Sekolah</strong> menggunakan email aktif Anda untuk menyeting data guru, murid, mapel, jadwal & kas sekolah secara mandiri.
-        </div>
-        <div class="mb-2">
-          <label class="form-label small fw-bold text-secondary mb-1">NAMA SEKOLAH / MADRASAH / LEMBAGA</label>
-          <input type="text" id="regNamaSekolah" class="form-control" placeholder="Cth: Madrasah Wustho Bina Insani" required>
-        </div>
-        <div class="mb-2">
-          <label class="form-label small fw-bold text-secondary mb-1">NAMA LENGKAP ADMIN / KEPALA SEKOLAH</label>
-          <input type="text" id="regNamaAdmin" class="form-control" placeholder="Cth: Ahmad Fauzi, S.Pd." required>
-        </div>
-        <div class="row g-2 mb-2">
-          <div class="col-md-7">
-            <label class="form-label small fw-bold text-secondary mb-1">EMAIL AKTIF (UNTUK LOGIN)</label>
-            <input type="email" id="regEmail" class="form-control" placeholder="admin@sekolah.sch.id" required>
-          </div>
-          <div class="col-md-5">
-            <label class="form-label small fw-bold text-secondary mb-1">NO. WHATSAPP</label>
-            <input type="text" id="regNoWa" class="form-control" placeholder="0812xxxx" required>
-          </div>
-        </div>
-        <div class="row g-2 mb-3">
-          <div class="col-6">
-            <label class="form-label small fw-bold text-secondary mb-1">BUAT PASSWORD</label>
-            <input type="password" id="regPass" class="form-control" placeholder="Min. 5 karakter" required>
-          </div>
-          <div class="col-6">
-            <label class="form-label small fw-bold text-secondary mb-1">ULANGI PASSWORD</label>
-            <input type="password" id="regPassConfirm" class="form-control" placeholder="Ketik ulang" required>
-          </div>
-        </div>
-        <button type="submit" class="btn btn-login-wustho w-100 py-3"><i class="bi bi-check-circle-fill me-1"></i> Daftarkan Sekolah & Masuk Admin</button>
       </form>
 
       <button id="btnInstallApp" onclick="installPWA()" class="btn btn-install-app w-100 mt-3 hidden"><i class="bi bi-phone-fill me-1"></i> Pasang Aplikasi ke HP / Laptop</button>
@@ -233,7 +187,7 @@
         <div>
           <span class="badge bg-warning text-dark fw-bold mb-1">SUPER ADMIN & PLATFORM OWNER CONSOLE</span>
           <h4 id="devHeaderNama" class="m-0 fw-bold text-white">Panel Kontrol Wustho Bina Insani</h4>
-          <small class="text-white-50">Portal Akademik & Keuangan Sekolah — Monitoring Sekolah, Produk Iklan & Fee Developer</small>
+          <small class="text-white-50">Portal Akademik & Keuangan Sekolah — Monitoring Produk Iklan & Fee Developer</small>
         </div>
         <button onclick="logout()" class="btn btn-outline-light btn-sm rounded-pill px-4">Keluar Console</button>
       </div>
@@ -241,49 +195,26 @@
 
     <!-- KARTU STATISTIK PLATFORM -->
     <div class="row g-3 mb-4">
-      <div class="col-md-3">
+      <div class="col-md-4">
         <div class="p-4 text-dark rounded-4 shadow-sm h-100" style="background: linear-gradient(135deg, #eab308, #facc15);">
           <span class="small fw-bold opacity-75">PENDAPATAN FEE ANDA</span>
           <h3 id="devStatTotalFee" class="fw-extrabold mt-1 mb-1">Rp 0</h3>
           <small class="fw-semibold" id="devStatJmlTrx">Dari 0 transaksi</small>
         </div>
       </div>
-      <div class="col-md-3">
-        <div class="p-4 text-white rounded-4 shadow-sm h-100" style="background: linear-gradient(135deg, #15803d, #16a34a);">
-          <span class="small fw-bold opacity-75">SEKOLAH TERDAFTAR</span>
-          <h3 id="devStatJmlSekolah" class="fw-extrabold mt-1 mb-1">0 Sekolah</h3>
-          <small class="opacity-75">Akun Admin aktif</small>
-        </div>
-      </div>
-      <div class="col-md-3">
+      <div class="col-md-4">
         <div class="p-4 text-white rounded-4 shadow-sm h-100" style="background: linear-gradient(135deg, #0284c7, #0369a1);">
           <span class="small fw-bold opacity-75">TOTAL KLIK PRODUK</span>
           <h3 id="devStatAdKlik" class="fw-extrabold mt-1 mb-1">0 Klik</h3>
           <small class="opacity-75" id="devStatAdTayang">Dari 0x tayangan</small>
         </div>
       </div>
-      <div class="col-md-3">
+      <div class="col-md-4">
         <div class="p-4 text-white rounded-4 shadow-sm h-100" style="background: linear-gradient(135deg, #0f172a, #1e293b);">
           <span class="small fw-bold opacity-75">RASIO KLIK (CTR)</span>
           <h3 id="devStatAdCtr" class="fw-extrabold mt-1 mb-1 text-warning">0.0%</h3>
           <small class="opacity-75">Konversi iklan</small>
         </div>
-      </div>
-    </div>
-
-    <!-- DAFTAR SEKOLAH & ADMIN YANG MENDAFTAR MANDIRI -->
-    <div class="enterprise-card p-4 mb-4">
-      <div class="d-flex justify-content-between align-items-center mb-3">
-        <div>
-          <h5 class="fw-bold m-0 text-dark"><i class="bi bi-buildings-fill text-success me-2"></i>Daftar Sekolah & Email Admin Terdaftar</h5>
-          <small class="text-muted">Setiap sekolah memiliki ruang kerja dan database yang terpisah secara otomatis.</small>
-        </div>
-      </div>
-      <div class="table-responsive">
-        <table class="table table-hover align-middle mb-0">
-          <thead><tr><th>ID Sekolah</th><th>Nama Sekolah / Lembaga</th><th>Nama Admin</th><th>Email Login Admin</th><th>No. WhatsApp</th><th>Tgl Daftar</th></tr></thead>
-          <tbody id="tbodyDaftarSekolah"></tbody>
-        </table>
       </div>
     </div>
 
@@ -360,7 +291,7 @@
       <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
         <div>
           <h6 class="fw-bold m-0 text-dark">Log Klik Produk & Sponsor Real-Time</h6>
-          <small class="text-muted">Bukti laporan trafik klik untuk calon pengiklan/sponsor.</small>
+          <small class="text-muted">Bukti laporan trafik klik produk affiliate.</small>
         </div>
         <div class="d-flex gap-2">
           <button onclick="unduhLaporanKlikIklan()" class="btn btn-outline-primary btn-sm rounded-pill px-3 fw-bold">Unduh Bukti Klik (Excel)</button>
@@ -379,13 +310,13 @@
     <div class="enterprise-card p-4 mb-4">
       <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
         <div>
-          <h6 class="fw-bold m-0 text-dark">Buku Besar Pendapatan Fee Developer (Seluruh Sekolah)</h6>
+          <h6 class="fw-bold m-0 text-dark">Buku Besar Pendapatan Fee Developer</h6>
         </div>
         <button onclick="unduhLaporanFeeDeveloper()" class="btn btn-success btn-sm rounded-pill px-4 fw-bold">Unduh Rekap Fee (Excel)</button>
       </div>
       <div class="table-responsive">
         <table class="table table-hover align-middle mb-0">
-          <thead><tr><th>ID Fee</th><th>Tanggal</th><th>Sekolah</th><th>Nama Murid</th><th>Nominal Fee</th><th>Status</th></tr></thead>
+          <thead><tr><th>ID Fee</th><th>Tanggal</th><th>Lembaga</th><th>Nama Murid</th><th>Nominal Fee</th><th>Status</th></tr></thead>
           <tbody id="tbodyPendapatanDev"></tbody>
         </table>
       </div>
@@ -1062,20 +993,6 @@
       return url;
     }
 
-    function switchAuthTab(mode) {
-      if (mode === 'login') {
-        document.getElementById('btnTabLogin').classList.add('active');
-        document.getElementById('btnTabRegister').classList.remove('active');
-        document.getElementById('formLoginPanel').classList.remove('hidden');
-        document.getElementById('formRegisterPanel').classList.add('hidden');
-      } else {
-        document.getElementById('btnTabRegister').classList.add('active');
-        document.getElementById('btnTabLogin').classList.remove('active');
-        document.getElementById('formRegisterPanel').classList.remove('hidden');
-        document.getElementById('formLoginPanel').classList.add('hidden');
-      }
-    }
-
     async function callAPI(action, payload = {}, loadingMsg = "Memproses Permintaan...", silent = false) {
       if (!silent) showLoader(loadingMsg);
       try {
@@ -1133,24 +1050,6 @@
       callAPI('catatKlikIklan', { role: currentUser ? currentUser.role : 'Pengguna', nama: currentUser ? currentUser.nama : '-', judulIklan: p.iklanJudul || 'Kartu Produk' }, '', true);
     }
 
-    async function registerSekolahBaru() {
-      const namaSekolah = document.getElementById('regNamaSekolah').value.trim();
-      const namaAdmin = document.getElementById('regNamaAdmin').value.trim();
-      const email = document.getElementById('regEmail').value.trim();
-      const noWa = document.getElementById('regNoWa').value.trim();
-      const password = document.getElementById('regPass').value;
-      const passConfirm = document.getElementById('regPassConfirm').value;
-
-      if (password !== passConfirm) return alert("Konfirmasi password tidak cocok!");
-      const res = await callAPI('registerSekolah', { namaSekolah, namaAdmin, email, noWa, password }, "Mendaftarkan Akun Sekolah...");
-      alert(res.message);
-      if (res.status === 'success' && res.user) {
-        currentUser = res.user;
-        document.getElementById('pageLogin').classList.add('hidden');
-        await refreshAllData();
-      }
-    }
-
     async function login() {
       const u = document.getElementById('loginUser').value;
       const p = document.getElementById('loginPass').value;
@@ -1190,7 +1089,6 @@
       document.getElementById('devEditPass').value = '';
 
       const feeList = appData.rawPendapatanDev || [];
-      const sekolahList = appData.daftarSekolah || [];
       const totFeeDev = feeList.reduce((acc, x) => acc + x.nominalFee, 0);
       const tayangCount = Number(appData.pengaturan.iklanTayangCount) || 0;
       const klikCount = Number(appData.pengaturan.iklanKlikCount) || 0;
@@ -1198,20 +1096,9 @@
 
       document.getElementById('devStatTotalFee').innerText = formatRupiah(totFeeDev);
       document.getElementById('devStatJmlTrx').innerText = `Dari ${feeList.length} transaksi berbayar`;
-      document.getElementById('devStatJmlSekolah').innerText = sekolahList.length + " Sekolah";
       document.getElementById('devStatAdKlik').innerText = klikCount.toLocaleString("id-ID") + " Klik";
       document.getElementById('devStatAdTayang').innerText = `Dari ${tayangCount.toLocaleString("id-ID")}x tayangan`;
       document.getElementById('devStatAdCtr').innerText = ctrPct;
-
-      document.getElementById('tbodyDaftarSekolah').innerHTML = sekolahList.length ? sekolahList.map(s => `
-        <tr>
-          <td><span class="badge bg-light text-dark border">${s.schoolId}</span></td>
-          <td class="fw-bold text-success">${s.namaSekolah}</td>
-          <td>${s.namaAdmin}</td>
-          <td><span class="badge bg-primary bg-opacity-10 text-primary">${s.email}</span></td>
-          <td>${s.noWa}</td>
-          <td>${s.tglDaftar}</td>
-        </tr>`).join('') : '<tr><td colspan="6" class="text-center text-muted py-3">Belum ada sekolah terdaftar.</td></tr>';
 
       document.getElementById('monBiayaAdmin').value = getBiayaAdminAktif();
       document.getElementById('monRekeningDev').value = appData.pengaturan.rekeningDeveloper || currentUser.rekening || '';
@@ -1275,7 +1162,7 @@
       const tot = feeList.reduce((acc, x) => acc + x.nominalFee, 0);
       const rows = feeList.map((f, i) => [i + 1, f.idFee, f.tanggal, f.namaSekolah, f.namaSiswa, f.kelas, f.nominalFee, f.status]);
       rows.push(['', '', '', '', '', 'TOTAL HAK DEVELOPER', tot, '']);
-      const ws = XLSX.utils.aoa_to_sheet([['LAPORAN PENDAPATAN FEE DEVELOPER — WUSTHO BINA INSANI'], ['Rekening Pencairan: ' + (appData.pengaturan.rekeningDeveloper || '-')], [], ['No', 'ID Fee', 'Tanggal', 'Sekolah', 'Nama Murid', 'Kelas', 'Nominal Fee', 'Status'], ...rows]);
+      const ws = XLSX.utils.aoa_to_sheet([['LAPORAN PENDAPATAN FEE DEVELOPER — WUSTHO BINA INSANI'], ['Rekening Pencairan: ' + (appData.pengaturan.rekeningDeveloper || '-')], [], ['No', 'ID Fee', 'Tanggal', 'Lembaga', 'Nama Murid', 'Kelas', 'Nominal Fee', 'Status'], ...rows]);
       const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Pendapatan_Fee"); XLSX.writeFile(wb, "Laporan_Fee_Developer_Wustho.xlsx");
     }
 
